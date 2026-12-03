@@ -1,0 +1,4 @@
+config,temperature,top_p,top_k,exactitud,consistencia
+determinista,0.1,0.9,20,0.5833,0.5833
+equilibrada,0.6,0.9,40,0.625,0.4583
+creativa,1.0,0.95,100,0.7083,0.4583

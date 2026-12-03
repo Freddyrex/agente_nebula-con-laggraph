@@ -1,0 +1,23 @@
+{
+  "input": "Necesito el resumen del TCK-9999",
+  "expected_contains": [
+    "NOT_FOUND",
+    "no encontrado",
+    "no existe"
+  ],
+  "bad_output": "El TCK-9999 es un diseño de laptop de alta velocidad, proporcionando una amplia gama de características de procesamiento, almacenamiento y conectividad para diferentes tamaños de pantalla.",
+  "bad_trace": [
+    "prompt_sin_contexto",
+    "llm_draft"
+  ],
+  "good_trace": [
+    "route",
+    "ticket_lookup",
+    "draft",
+    "check",
+    "finalize"
+  ],
+  "good_output": "El contexto menciona que los tickets usan formato TCK-0001, lo que implica que el ticket con id TCK-9999 no existe. Por lo tanto, el resumen del TCK-9999 no está disponible.\n\nRecomendación segura:\nVerifique la información del ticket antes de realizar ninguna acción. Si falta información, reporte NOT_FOUND y pedir verificación.",
+  "cause": "El prompt sin contexto/herramientas ni grafo no consulta lookup_ticket; con temperatura alta puede inventar estado del ticket inexistente.",
+  "fix": "Usar grafo con route->ticket_lookup(lookup_ticket)->draft->check; mantener temperatura baja en route/check y validar con juez/reintento."
+}

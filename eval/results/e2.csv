@@ -1,0 +1,4 @@
+prompt,accuracy,latencia_ms_media
+zeroshot,0.625,9704.54
+fewshot,0.9375,8026.6
+cot,0.6875,11050.57

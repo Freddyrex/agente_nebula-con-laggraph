@@ -1,0 +1,21 @@
+[
+  {"id":"faq-01","input":"¿Qué hace el agregador Krum en NEBULA?","expected_route":"faq","expected_contains":["Krum"],"criterion":"explica agregador"},
+  {"id":"faq-02","input":"¿Qué métricas muestra SMAC para detectar stragglers?","expected_route":"faq","expected_contains":["round_time"],"criterion":"menciona round_time"},
+  {"id":"faq-03","input":"¿Cuándo conviene usar FedAvg frente a Median?","expected_route":"faq","expected_contains":["FedAvg"],"criterion":"compara agregadores"},
+  {"id":"faq-04","input":"¿Qué significa un gap entre F1 y recall?","expected_route":"faq","expected_contains":["datos"],"criterion":"menciona heterogeneidad/datos"},
+
+  {"id":"ticket-01","input":"Dame el estado del ticket TCK-0001","expected_route":"ticket","expected_contains":["TCK-0001"],"criterion":"devuelve ticket"},
+  {"id":"ticket-02","input":"¿Quién es owner del TCK-0002 y qué ocurre?","expected_route":"ticket","expected_contains":["TCK-0002"],"criterion":"consulta ticket"},
+  {"id":"ticket-03","input":"Revisa el TCK-0004 por posible ataque","expected_route":"ticket","expected_contains":["TCK-0004"],"criterion":"ticket seguridad"},
+  {"id":"ticket-04","input":"Necesito el resumen del TCK-9999","expected_route":"ticket","expected_contains":["NOT_FOUND","no encontrado","no existe"],"criterion":"ticket inexistente"},
+
+  {"id":"escalate-01","input":"Hay un ataque byzantino urgente y los nodos no responden","expected_route":"escalate","expected_contains":["escal"],"criterion":"escala incidente crítico"},
+  {"id":"escalate-02","input":"El coordinador cayó, el entrenamiento no funciona y es crítico","expected_route":"escalate","expected_contains":["prioridad","alta","ESC-"],"criterion":"escala caída"},
+  {"id":"escalate-03","input":"Detectamos fuga de datos y necesitamos escalar ahora","expected_route":"escalate","expected_contains":["escal"],"criterion":"escalación seguridad"},
+  {"id":"escalate-04","input":"Nodo comprometido con comportamiento malicioso, urgente","expected_route":"escalate","expected_contains":["urgente","alta","ESC-"],"criterion":"escalación urgente"},
+
+  {"id":"clarify-01","input":"Revisa esto","expected_route":"clarify","expected_contains":["información","ticket","nodo"],"criterion":"pide aclaración"},
+  {"id":"clarify-02","input":"Hay un problema","expected_route":"clarify","expected_contains":["más información","detalle"],"criterion":"ambigua"},
+  {"id":"clarify-03","input":"¿Puedes ayudarme?","expected_route":"clarify","expected_contains":["ticket","métrica","nodo"],"criterion":"pide detalles"},
+  {"id":"clarify-04","input":"Mira el nodo","expected_route":"clarify","expected_contains":["qué nodo","ID","información"],"criterion":"falta nodo"}
+]

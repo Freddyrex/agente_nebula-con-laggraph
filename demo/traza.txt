@@ -1,0 +1,28 @@
+==============================================================================
+CASO faq: ¿Qué hace el agregador Krum en NEBULA?
+ruta      : faq (pregunta conceptual sobre la función principal del agregador Krum dentro de la arquitectura de NEBULA/SMAC)
+nodos     : route -> faq_retrieve -> draft -> check -> finalize
+llamadas  : 4 | reintentos: 0
+latencia  : 147.59 s
+respuesta : El agregador Krum en NEBULA selecciona actualizaciones cercanas al centro y es más robusto ante nodos byzantinos.
+==============================================================================
+CASO ticket: Dame el estado del ticket TCK-0002
+ruta      : ticket (Consulta de estado específico para un caso conocido (TCK-0002) dentro del historial proporcionado.)
+nodos     : route -> ticket_lookup -> draft -> check -> finalize
+llamadas  : 4 | reintentos: 0
+latencia  : 31.16 s
+respuesta : El ticket TCK-0002 está en el estado "investigating".
+==============================================================================
+CASO escalate: Hay un ataque byzantino urgente y los nodos no responden
+ruta      : escalate (Situación crítica: el operador reporta una caída de servicios por ataque BYZANTINO (probablemente DDoS o ataque lateral) que afecta a los nodos. Esto requiere intervención inmediata para restaurar la disponibilidad y mitigar el riesgo de seguridad.)
+nodos     : route -> escalate -> draft -> check -> finalize
+llamadas  : 3 | reintentos: 0
+latencia  : 32.81 s
+respuesta : El ticket escala "ESC-0001" con prioridad alta se ha creado para manejar un ataque byzantino urgente que afecta a los nodos de la infraestructura. Revisaremos la situación para determinar si es necesario realizar una escalación adicional.
+==============================================================================
+CASO clarify: Revisa esto
+ruta      : clarify (La entrada 'Revisa esto' es ambigua y sin datos suficientes para determinar si se trata de una consulta sobre el sistema, un reporte de estado específico o una solicitud de clarificación técnica.)
+nodos     : route -> clarify -> finalize
+llamadas  : 1 | reintentos: 0
+latencia  : 10.89 s
+respuesta : Necesito más información para ayudarte. ¿Puedes indicar el ID de ticket (TCK-0001), el nodo afectado o la métrica/hallazgo que observas?

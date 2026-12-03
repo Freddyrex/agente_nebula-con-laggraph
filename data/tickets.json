@@ -1,0 +1,7 @@
+[
+  {"id":"TCK-0001","status":"open","node":"n1","severity":"medium","summary":"Accuracy cae tras round 8","owner":"ops","last_update":"2026-11-30"},
+  {"id":"TCK-0002","status":"investigating","node":"n3","severity":"high","summary":"Straggler recurrente, round_time 2.3x mediana","owner":"sre","last_update":"2026-11-30"},
+  {"id":"TCK-0003","status":"open","node":"n2","severity":"low","summary":"Uso de RAM cercano a límite en dataset grande","owner":"ops","last_update":"2026-11-29"},
+  {"id":"TCK-0004","status":"mitigated","node":"n4","severity":"high","summary":"Posible ataque byzantino detectado por desviación de gradientes","owner":"security","last_update":"2026-11-28"},
+  {"id":"TCK-0005","status":"open","node":"all","severity":"medium","summary":"F1/recall gap sugiere heterogeneidad de datos","owner":"ml","last_update":"2026-11-27"}
+]
