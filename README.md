@@ -89,21 +89,42 @@ Para ejecutar los experimentos y regenerar las figuras del informe:
 También puede usar `make install`, `make run`, `make test`, `make eval` y
 `make figures` (ver `Makefile`).
 
-## Interfaz web con Streamlit
+## Interfaz gráfica con Streamlit
 
-Con Ollama activo y los modelos ya descargados, instala las dependencias
-actualizadas y ejecuta la interfaz:
+Si aún no tienes el proyecto en tu equipo, clónalo y entra en su carpeta:
 
 ```bash
-uv pip install --python .venv/bin/python -r requirements.txt
+git clone https://github.com/Freddyrex/agente_nebula-con-laggraph.git
+cd agente_nebula-con-laggraph
+```
+
+Si Ollama no está activo, inicia el servicio en otra terminal y déjala abierta:
+
+```bash
+ollama serve
+```
+
+Desde la carpeta del proyecto, instala las dependencias y descarga los
+modelos la primera vez. Luego inicia la interfaz:
+
+```bash
+make install
+make models
 make web
 ```
 
-Abre [la interfaz local](http://127.0.0.1:8501). El chat conserva el historial
-de la sesión. Usa **Mostrar traza del agente** para ver la ruta, los nodos,
-las llamadas a modelos y los reintentos. **Nueva conversación** borra el
-historial del chat. El botón **Consultar la latencia del benchmark SMAC**
-envía la pregunta de ejemplo del RAG.
+Si ya tienes el entorno y los modelos, ejecuta solo `make web`. El comando
+equivalente sin Make es:
+
+```bash
+.venv/bin/python -m streamlit run src/streamlit_app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Abre [la interfaz local](http://127.0.0.1:8501). Puedes consultar el último
+corte de la simulación DFL o el benchmark SMAC desde los botones del chat.
+Usa **Mostrar traza del agente** para ver la ruta, los nodos y los reintentos.
+**Nueva conversación** limpia el historial del chat. Pulsa **Ctrl+C** en la
+terminal de Streamlit para detener el servidor.
 
 ## Uso de la CLI
 
