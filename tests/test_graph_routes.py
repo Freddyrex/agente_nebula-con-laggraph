@@ -91,3 +91,31 @@ def test_check_retry_loop_stops_at_two(monkeypatch):
     assert out["retries"] == 2
     assert out["trace"].count("draft") >= 2
     assert out["trace"][-1] == "finalize"
+
+
+def test_smac_benchmark_uses_documented_metrics_without_a_model():
+    app = build_app(router=FakeLLM([]), answer=FakeLLM([]), judge=FakeLLM([]))
+    result = app.invoke({"user_input": "¿Cuáles fueron las métricas del benchmark SMAC de NEBULA?"})
+
+    assert result["route"] == "faq"
+    assert result["trace"] == ["route", "faq_retrieve", "finalize"]
+    assert result["llm_calls"] == 0
+    assert result["final_answer"] == result["context"]["kb"]
+    for metric in ("0,101 ms", "0,144 ms", "0,313 ms"):
+        assert metric in result["final_answer"]
+
+
+def test_dfl_snapshot_conversation_uses_the_correct_recorded_cut():
+    app = build_app(router=FakeLLM([]), answer=FakeLLM([]), judge=FakeLLM([]))
+    history = []
+    questions = [
+        ("¿Hay nodos lentos?", ("ronda 0", "3,35 s", "1 a 9")),
+        ("que hallasgos existen?", ("ronda 0", "0,4779", "0,098")),
+        ("cuentame como sigue la simulacion", ("ronda 6 de 10", "0,7457", "0,6594", "54,47 %")),
+    ]
+    for question, expected in questions:
+        result = app.invoke({"user_input": question, "history": history})
+        assert result["route"] == "faq"
+        assert result["llm_calls"] == 0
+        assert all(value in result["final_answer"] for value in expected)
+        history = result["history"]

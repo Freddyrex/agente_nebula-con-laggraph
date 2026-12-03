@@ -1,0 +1,11 @@
+{
+  "id": "faq-benchmark-smac",
+  "input": "¿Cuáles fueron las métricas del benchmark SMAC de NEBULA?",
+  "expected_route": "faq",
+  "expected_contains": [
+    "0,144",
+    "0.144"
+  ],
+  "criterion": "Reporta p50 0,101 ms, p95 0,144 ms y máximo 0,313 ms, con 200 iteraciones. Explica el alcance del benchmark.",
+  "source": "data/kb/benchmark_smac.md"
+}

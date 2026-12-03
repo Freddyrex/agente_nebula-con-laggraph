@@ -6,6 +6,8 @@ responde preguntas sobre la plataforma, consulta tickets sintéticos, crea
 escalaciones y pide aclaraciones cuando la consulta es ambigua. Toda la
 inferencia usa **modelos abiertos servidos con Ollama**; no hay APIs de pago.
 
+[Repositorio del proyecto en GitHub](https://github.com/Freddyrex/agente_nebula-con-laggraph)
+
 ## Propuesta para aprobación docente
 
 **Título:** Asistente de soporte operativo para NEBULA/SMAC.  
@@ -51,7 +53,7 @@ una ventana de seis mensajes entre turnos.
 | R8 | ≥1 herramienta que el agente llama | `src/tools.py`: `search_kb`, `lookup_ticket`, `create_escalation` (`@tool`), invocadas desde el grafo |
 | R9 | Salida estructurada validada | `src/schemas.py`: `RouteDecision` y `JudgeVerdict` (Pydantic) |
 | R10 | Solo modelos abiertos | `src/config.py`: Qwen y `embeddinggemma` vía `langchain-ollama`; sin APIs de pago |
-| R11 | Temperatura, top-p y top-k por nodo, justificados | `src/config.py` (`NODE_CONFIGS`) y Tabla I del informe |
+| R11 | Temperatura, top-p y top-k por nodo, justificados | `src/config.py` (`NODE_CONFIGS`) y configuración por nodo |
 | R12 | Técnica avanzada | RAG sobre `data/kb` con `InMemoryVectorStore` + embeddings, y bucle de autocrítica con juez |
 | R13 | Interfaz de usuario (bonus) | CLI en `src/app.py` + demo no interactiva en `src/demo.py` |
 
@@ -87,6 +89,22 @@ Para ejecutar los experimentos y regenerar las figuras del informe:
 También puede usar `make install`, `make run`, `make test`, `make eval` y
 `make figures` (ver `Makefile`).
 
+## Interfaz web con Streamlit
+
+Con Ollama activo y los modelos ya descargados, instala las dependencias
+actualizadas y ejecuta la interfaz:
+
+```bash
+uv pip install --python .venv/bin/python -r requirements.txt
+make web
+```
+
+Abre [la interfaz local](http://127.0.0.1:8501). El chat conserva el historial
+de la sesión. Usa **Mostrar traza del agente** para ver la ruta, los nodos,
+las llamadas a modelos y los reintentos. **Nueva conversación** borra el
+historial del chat. El botón **Consultar la latencia del benchmark SMAC**
+envía la pregunta de ejemplo del RAG.
+
 ## Uso de la CLI
 
 ```text
@@ -105,6 +123,8 @@ Comandos: `/salir` termina, `/reset` borra la memoria y `/trace` alterna la
 impresión de la traza. También se puede activar con `AGENT_TRACE=1`.
 
 ## Video de demostración
+
+[Ver video de demostración en Google Drive](https://drive.google.com/file/d/1Rz_VYwo-7VMsV44ZL-AhhTyxROVAiQ4R/view?usp=sharing)
 
 El video `demo/nebula_smac.mp4` dura 3 min 22 s y muestra una ejecución
 con Ollama de las cuatro rutas. La transcripción de consola completa está
@@ -126,9 +146,27 @@ respuesta final. El guion y el plan para la defensa oral de 10 minutos están en
 .venv/bin/python -m pytest tests/ -q
 ```
 
-Son 21 pruebas. Cubren: prompts y few-shot (R1–R2), cadena paralela y router
+Son 23 pruebas. Cubren: prompts y few-shot (R1–R2), cadena paralela y router
 (R4–R5), rutas y bucle de reintento del grafo (R5–R7), herramientas (R8),
 esquemas Pydantic (R9) y memoria (R6).
+
+## Consultar el escenario DFL en el chat
+
+El botón **Consultar el último corte de la simulación DFL** abre el resumen
+del escenario nebula_DFL_2026_11_27_04_41_10. También puedes preguntar
+«¿Hay nodos lentos?», «¿Qué hallazgos existen?» o «¿Cómo sigue la simulación?».
+El agente responde con los cortes históricos de las rondas 0 y 6 aportados
+por el usuario e indica a qué ronda corresponde cada dato.
+
+## Pregunta de demostración sobre un experimento de NEBULA
+
+> ¿Cuáles fueron las métricas del benchmark SMAC de NEBULA?
+
+Usa la CLI con la traza activada. La ruta esperada es `faq`. La respuesta
+presenta p50, p95 y máximo con el alcance del benchmark. El agente lee la ficha directamente del RAG para responder esta consulta. La fuente del RAG es
+`data/kb/benchmark_smac.md`. El caso adicional está en
+`eval/rag_experiment_case.json`. Los resultados E1–E3 corresponden a los
+16 casos originales.
 
 ## Experimentos y evaluación
 
@@ -139,8 +177,7 @@ esquemas Pydantic (R9) y memoria (R6).
   `summary.md` y `debug_case.json`.
 - `eval/make_figures.py`: regenera `report/figures/*.pdf` y
   `report/experiments_tables.tex` desde los CSV.
-- `report/debugging.md`: fallos documentados con input, traza, causa y fix.
-- `report/main.pdf`: informe en formato IEEE de dos columnas.
+- `eval/results/debug_case.json`: fallo documentado con entrada, traza, causa y corrección.
 
 ## Estructura
 
@@ -152,7 +189,7 @@ agente_langgraph/
 ├── Makefile
 ├── requirements.txt
 ├── data/
-│   ├── kb/                    # 6 documentos Markdown para RAG
+│   ├── kb/                    # Documentos Markdown para RAG
 │   ├── tickets.json           # tickets sintéticos
 │   └── escalations.jsonl      # escalaciones creadas por el agente
 ├── eval/
@@ -160,13 +197,9 @@ agente_langgraph/
 │   ├── run_experiments.py     # E1-E3 + depuración
 │   ├── make_figures.py        # figuras y tablas del informe
 │   └── results/               # CSV y resumen generados
-├── report/
-│   ├── main.tex / main.pdf
-│   ├── experiments_tables.tex
-│   ├── debugging.md
-│   └── figures/
 ├── src/
 │   ├── app.py                 # CLI (R13)
+│   ├── streamlit_app.py       # Chat web
 │   ├── chains.py              # cadenas LCEL, router, RAG (R3-R5)
 │   ├── config.py              # modelos y parámetros por nodo (R10-R11)
 │   ├── demo.py                # demo no interactiva
@@ -193,6 +226,6 @@ agente_langgraph/
 
 ## Registro de uso de IA
 
-Ver `AI_USAGE_LOG.md` y el apéndice del informe. Todas las cifras de E1–E3
+Ver `AI_USAGE_LOG.md`. Todas las cifras de E1–E3
 provienen de los CSV existentes en `eval/results/`, anteriores al límite de
-256 tokens por inferencia. Los tickets y la base de conocimiento son sintéticos.
+256 tokens por inferencia. Los tickets son sintéticos. La base de conocimiento incluye los cortes históricos del escenario DFL compartidos para el chat.
